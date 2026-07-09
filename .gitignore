@@ -1,0 +1,10 @@
+# WeChat Mini Program
+node_modules/
+miniprogram_npm/
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo

@@ -1,0 +1,127 @@
+<!--index.wxml-->
+<view class="container">
+  <!-- MQTT连接状态卡片 -->
+  <view class="status-card {{mqttStatus === 'connected' ? 'connected' : 'disconnected'}}">
+    <view class="status-icon">
+      <icon type="{{mqttStatus === 'connected' ? 'success' : 'info'}}" size="40" color="{{mqttStatus === 'connected' ? '#52c41a' : '#ff4d4f'}}"></icon>
+    </view>
+    <view class="status-text">
+      <text class="status-title">MQTT连接状态：</text>
+      <text class="status-desc">{{mqttStatus === 'connected' ? '已连接' : '未连接'}}</text>
+    </view>
+  </view>
+
+  <!-- 传感器数据 -->
+  <view class="data">
+    <view class = "data-card">  <!-- 温度-->
+      <image class="data-card__icon" src="/static/ambient temperature.png"/>
+      <view class="data-card__text">
+        <view class="data-card__title">
+        温度
+        </view>
+        <view class="data-card__value">
+        {{temperature}}°C
+        </view>
+      </view>
+    </view>
+
+    <view class = "data-card">  <!-- 湿度-->
+      <image class="data-card__icon" src="/static/ambient humidity.png"/>
+      <view class="data-card__text">
+        <view class="data-card__title">
+        湿度
+        </view>
+        <view class="data-card__value">
+        {{humidity}}%RH
+        </view>
+      </view>
+    </view>
+
+    <view class = "data-card">  <!-- 光照度-->
+      <image class="data-card__icon" src="/static/illuminance.png"/>
+      <view class="data-card__text">
+        <view class="data-card__title">
+        光照度
+        </view>
+        <view class="data-card__value">
+        {{illuminance}}Lx
+        </view>
+      </view>
+    </view>
+
+    <view class = "data-card">  <!-- 土壤湿度-->
+      <image class="data-card__icon" src="/static/soil moisture.png"/>
+      <view class="data-card__text">
+        <view class="data-card__title">
+        土壤湿度
+        </view>
+        <view class="data-card__value">
+        {{moisture}}%
+        </view>
+      </view>
+    </view>
+
+    <view class = "data-card">  <!-- 液位-->
+      <image class="data-card__icon" src="/static/level sensor.png"/>
+      <view class="data-card__text">
+        <view class="data-card__title">
+        水位警戒
+        </view>
+        <icon type="{{waterlevel === false ? 'success' : 'warn'}}" size="40" color="{{waterlevel === false ? '#52c41a' : '#ff4d4f'}}"></icon>
+      </view>
+    </view>
+
+    <view class = "data-card">  <!-- 水泵-->
+      <image class="data-card__icon" src="/static/water pump.png"/>
+      <view class="data-card__text">
+        <view class="data-card__title">
+        水泵
+        </view>
+        <view class="data-card__value">
+          <switch checked="{{pump}}" bindchange="onPumpchange" color="#1296db"/>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 阈值设置区域 -->
+  <view class="threshold-box">
+    <!-- 新增：当前阈值展示 -->
+    <view class="current-threshold">
+      <view class="threshold-title">当前生效阈值</view>
+      <view class="current-row">
+        <text class="current-label">土壤湿度：</text>
+        <text class="current-value">{{current_soil}} %</text>
+        <text class="current-label">光照强度：</text>
+        <text class="current-value">{{current_light}} Lx</text>
+        <text class="current-label">温度：</text>
+        <text class="current-value">{{current_temp}} °C</text>
+      </view>
+    </view>
+
+    <view class="threshold-title">设置新阈值</view>
+    
+    <view class="input-row">
+      <text class="label">土壤湿度：</text>
+      <input class="input" placeholder="请输入阈值" value="{{threshold_soil}}" bindinput="onSoilInput" />
+      <text class="unit">%</text>
+    </view>
+
+    <view class="input-row">
+      <text class="label">光照强度：</text>
+      <input class="input" placeholder="请输入阈值" value="{{threshold_light}}" bindinput="onLightInput" />
+      <text class="unit">Lx</text>
+    </view>
+
+    <view class="input-row">
+      <text class="label">温度阈值：</text>
+      <input class="input" placeholder="请输入阈值" value="{{threshold_temp}}" bindinput="onTempInput" />
+      <text class="unit">°C</text>
+    </view>
+
+    <button class="send-btn" bindtap="sendThreshold">发送阈值到设备</button>
+  </view>
+
+</view>
+
+
